@@ -25,8 +25,10 @@
     img.src = app.icon; img.alt = ""; img.width = 72; img.height = 72; img.loading = "lazy";
     var title = el("div");
     title.appendChild(el("span", "tag tag-" + app.platform.toLowerCase(), app.platform));
-    title.appendChild(el("h2", null, d.name));
-    head.appendChild(img); head.appendChild(title);
+    var h2 = el("h2"); var ha = el("a", "card-link", d.name); ha.href = d.page; h2.appendChild(ha);
+    title.appendChild(h2);
+    var ia = el("a", "icon-link"); ia.href = d.page; ia.setAttribute("aria-label", d.name); ia.appendChild(img);
+    head.appendChild(ia); head.appendChild(title);
 
     var ul = el("ul", "points");
     (d.points || []).forEach(function (p) { ul.appendChild(el("li", null, p)); });
