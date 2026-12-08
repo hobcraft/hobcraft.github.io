@@ -4,7 +4,7 @@
   --accent: #1e6bff; --accent2: #00b4d8;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0a0f1c; --fg: #eef3ff; --sub: #93a0bb; --card: #131a2b; --accent: #4d8dff; --accent2: #2fd0ef; --line: rgba(255,255,255,.08); }
+  :root { --bg: #1b2a47; --fg: #f1f5ff; --sub: #a9b8d6; --card: #243556; --accent: #5b9bff; --accent2: #3fd8f2; --line: rgba(255,255,255,.14); }
 }
 * { box-sizing: border-box; }
 body {

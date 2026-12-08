@@ -5,8 +5,8 @@
   --hc-fg: #0f1a33; --hc-sub: #5d6b86; --hc-line: rgba(15, 26, 51, .1);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --hc-blue: #4d8dff; --hc-cyan: #2fd0ef; --hc-bg: #0a0f1c; --hc-card: #131a2b;
-          --hc-fg: #eef3ff; --hc-sub: #93a0bb; --hc-line: rgba(255, 255, 255, .1); }
+  :root { --hc-blue: #5b9bff; --hc-cyan: #3fd8f2; --hc-bg: #1b2a47; --hc-card: #243556;
+          --hc-fg: #f1f5ff; --hc-sub: #a9b8d6; --hc-line: rgba(255, 255, 255, .14); }
 }
 body {
   background: var(--hc-bg) !important; color: var(--hc-fg);
