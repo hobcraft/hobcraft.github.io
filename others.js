@@ -38,6 +38,9 @@
     };
     var h1 = document.querySelector(".markdown-body h1, h1");
     if (h1) {
+      var hi = document.createElement("img");
+      hi.className = "title-icon"; hi.src = me.icon; hi.alt = ""; hi.width = 64; hi.height = 64;
+      h1.insertBefore(hi, h1.firstChild);
       var p = h1.nextElementSibling;
       (p && p.tagName === "P" ? p : h1).insertAdjacentElement("afterend", mk(false));
     }

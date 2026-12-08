@@ -80,3 +80,6 @@ body {
 .shots { display: flex !important; gap: 14px; overflow-x: auto; padding: 8px 0 16px; scroll-snap-type: x mandatory; }
 .shots img { flex: none; width: 200px !important; max-width: none !important; height: auto; scroll-snap-align: start; }
 @media (min-width: 720px) { .shots { justify-content: flex-start; overflow: visible; } .shots img { width: calc((100% - 28px) / 3) !important; max-width: 220px !important; } }
+/* タイトルの前のアイコン（others.js が差し込む） */
+h1 .title-icon { width: 64px !important; height: 64px; vertical-align: middle; margin: 0 .5em .12em 0; border-radius: 15px !important; box-shadow: 0 4px 12px rgba(15,26,51,.2) !important; }
+@media (max-width: 600px) { h1 .title-icon { width: 48px !important; height: 48px; border-radius: 11px !important; } }
