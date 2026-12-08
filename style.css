@@ -126,7 +126,7 @@ footer { text-align: center; color: var(--sub); font-size: .8rem; padding: 0 1re
 @media (prefers-reduced-motion: reduce) { .hero::before, .floaters img { animation: none; } .floaters { display: none; } }
 
 /* About */
-.about { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem 4rem; line-height: 1.9; }
+.about { max-width: 34rem; margin: 0 auto; padding: 0 2rem 4rem; line-height: 1.9; }
 .about h2 { font-size: 1.2rem; margin: 2.4rem 0 .6rem; color: #18306b; }
 .about .eq { text-align: center; font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 800; color: #18306b; margin: .5rem 0 1.5rem; }
 .about .eq span { color: var(--accent); }
