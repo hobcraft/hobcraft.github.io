@@ -77,5 +77,6 @@ body {
 .store-cta:hover { transform: translateY(-2px); }
 .store-cta-big { display: flex; justify-content: center; margin: 2.5rem auto 1rem; max-width: 26rem; font-size: 1.1rem; padding: .9rem 1.4rem; }
 .store-cta-big img { border-radius: 10px; box-shadow: none !important; }
-.markdown-body .shots { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; scroll-snap-type: x mandatory; }
-.markdown-body .shots img { flex: none; width: 230px; scroll-snap-align: start; }
+.shots { display: flex !important; gap: 14px; overflow-x: auto; padding: 8px 0 16px; scroll-snap-type: x mandatory; }
+.shots img { flex: none; width: 200px !important; max-width: none !important; height: auto; scroll-snap-align: start; }
+@media (min-width: 720px) { .shots { justify-content: flex-start; overflow: visible; } .shots img { width: calc((100% - 28px) / 3) !important; max-width: 220px !important; } }
