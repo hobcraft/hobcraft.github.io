@@ -1,11 +1,12 @@
 :root {
   color-scheme: light; /* 背景はライトブルーで統一（ダークモード対応はしない） */
-  --bg: #d6e9ff; --fg: #0f1a33; --sub: #4a5d80; --card: #fff; --line: rgba(15,40,90,.12);
+  --bg: #b8d4f7; --fg: #0f1a33; --sub: #4a5d80; --card: #fff; --line: rgba(15,40,90,.12);
   --accent: #1e6bff; --accent2: #00b4d8;
 }
 * { box-sizing: border-box; }
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
+  margin: 0; color: var(--fg);
+  background: linear-gradient(180deg, #a9c9f3 0, var(--bg) 22rem, #cfe2fb 100%) fixed;
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
   line-height: 1.7; -webkit-font-smoothing: antialiased;
 }
@@ -19,6 +20,7 @@ a { color: inherit; }
     radial-gradient(50% 90% at 20% 0, rgba(63, 130, 255, .55), transparent 70%),
     radial-gradient(45% 80% at 85% 20%, rgba(0, 180, 216, .35), transparent 70%),
     #0c1a3d;
+  border-bottom: 3px solid; border-image: linear-gradient(90deg, var(--accent), var(--accent2)) 1;
 }
 .hero h1 {
   margin: 0; font-size: clamp(2.4rem, 8vw, 3.6rem); letter-spacing: -.03em; font-weight: 800;
@@ -42,7 +44,7 @@ main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
   font: inherit; font-size: .85rem; cursor: pointer; color: var(--fg);
   padding: .35rem 1rem; border-radius: 99px; border: 1px solid var(--line); background: var(--card);
 }
-#filter button.on { background: var(--fg); color: #fff; border-color: var(--fg); }
+#filter button.on { background: linear-gradient(135deg, #0c1a3d, #1e4fb8); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(12,26,61,.25); }
 #filter .count {
   display: inline-block; min-width: 1.3em; margin-left: .4rem; padding: 0 .35rem; border-radius: 99px;
   font-size: .72rem; background: rgba(15, 40, 90, .1);
@@ -57,11 +59,13 @@ main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
 .card {
   display: flex; flex-direction: column; padding: 1.4rem;
   background: var(--card); border: 1px solid var(--line); border-radius: 22px;
-  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+  box-shadow: 0 1px 2px rgba(12,26,61,.06), 0 10px 28px rgba(12,26,61,.12);
+  border-top: 4px solid var(--accent);
   transition: transform .2s, box-shadow .2s;
   animation: rise .5s both;
 }
-.card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+.card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(12,26,61,.22); }
+.card:has(.tag-mac) { border-top-color: var(--accent2); }
 .card[hidden] { display: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
