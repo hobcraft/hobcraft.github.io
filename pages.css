@@ -42,6 +42,8 @@ body {
 .markdown-body ul li { position: relative; padding-left: 1.5rem; margin: .35rem 0; }
 .markdown-body ul li::before { content: "✓"; position: absolute; left: 0; color: var(--hc-blue); font-weight: 700; }
 .markdown-body ul ul { box-shadow: none; border: 0; padding: 0 0 0 .3rem; background: transparent; }
+/* リンクだけの項目（「リンク」欄）は ✓ ではなく → にする */
+.markdown-body ul li:has(> a:only-child)::before { content: "→"; font-weight: 400; }
 
 /* 画像（スクショ） */
 .markdown-body img { border-radius: 18px; box-shadow: 0 8px 28px rgba(15, 26, 51, .18); max-width: 100%; }

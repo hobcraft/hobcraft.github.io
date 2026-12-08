@@ -54,11 +54,14 @@
   var bar = document.getElementById("filter");
   [T.all, "iPhone", "Mac"].forEach(function (name, i) {
     var count = i === 0 ? apps.length : apps.filter(function (a) { return a.platform === name; }).length;
-    var b = el("button", i === 0 ? "on" : null, name + " " + count);
+    // 「iPhone 5」だと機種名に読めるので、数は別の見た目にする
+    var b = el("button", i === 0 ? "on" : null, name);
+    b.appendChild(el("span", "count", String(count)));
     b.type = "button";
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
     b.onclick = function () {
-      [].forEach.call(bar.children, function (x) { x.classList.remove("on"); });
-      b.classList.add("on");
+      [].forEach.call(bar.children, function (x) { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+      b.classList.add("on"); b.setAttribute("aria-pressed", "true");
       [].forEach.call(list.children, function (c) {
         c.hidden = i !== 0 && c.dataset.platform !== name;
       });
