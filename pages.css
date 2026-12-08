@@ -66,3 +66,16 @@ body {
 
 /* 戻るリンク */
 .markdown-body > p:first-child a { font-size: .85rem; color: var(--hc-sub); }
+
+/* App Store ボタン（others.js が差し込む） */
+.store-cta {
+  display: inline-flex; align-items: center; gap: .6rem; margin: .4rem 0 1.2rem;
+  padding: .7rem 1.4rem; border-radius: 99px; font-weight: 700; color: #fff !important;
+  text-decoration: none !important; background: linear-gradient(135deg, #1e6bff, #00b4d8);
+  box-shadow: 0 8px 20px rgba(30, 107, 255, .3); transition: transform .15s;
+}
+.store-cta:hover { transform: translateY(-2px); }
+.store-cta-big { display: flex; justify-content: center; margin: 2.5rem auto 1rem; max-width: 26rem; font-size: 1.1rem; padding: .9rem 1.4rem; }
+.store-cta-big img { border-radius: 10px; box-shadow: none !important; }
+.markdown-body .shots { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; scroll-snap-type: x mandatory; }
+.markdown-body .shots img { flex: none; width: 230px; scroll-snap-align: start; }

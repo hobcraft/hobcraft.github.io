@@ -16,6 +16,34 @@
   var all = lang === "en" ? "All apps →" : "一覧を見る →";
   var home = lang === "en" ? "https://hobcraft.github.io/en/" : "https://hobcraft.github.io/";
 
+  // いま見ているアプリの App Store ボタンを、見出しの下とページの終わりに出す
+  var me = null;
+  window.HOBCRAFT_APPS.forEach(function (app) {
+    var d = app[lang];
+    if (d && d.page.split("/")[3] === here) me = { d: d, icon: app.icon };
+  });
+  if (me) {
+    var label = lang === "en" ? "Download on the App Store" : "App Store でダウンロード";
+    var mk = function (big) {
+      var a = document.createElement("a");
+      a.className = "store-cta" + (big ? " store-cta-big" : "");
+      a.href = me.d.store;
+      if (big) {
+        var i = document.createElement("img");
+        i.src = me.icon; i.alt = ""; i.width = 40; i.height = 40;
+        a.appendChild(i);
+      }
+      a.appendChild(document.createTextNode(label));
+      return a;
+    };
+    var h1 = document.querySelector(".markdown-body h1, h1");
+    if (h1) {
+      var p = h1.nextElementSibling;
+      (p && p.tagName === "P" ? p : h1).insertAdjacentElement("afterend", mk(false));
+    }
+    box.parentNode.insertBefore(mk(true), box);
+  }
+
   box.className = "other-apps";
   var h = document.createElement("div");
   h.className = "oa-title"; h.textContent = title;
