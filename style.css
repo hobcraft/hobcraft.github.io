@@ -1,12 +1,12 @@
 :root {
   color-scheme: light; /* 背景はライトブルーで統一（ダークモード対応はしない） */
-  --bg: #b8d4f7; --fg: #0f1a33; --sub: #4a5d80; --card: #fff; --line: rgba(15,40,90,.12);
+  --bg: #dceafc; --fg: #0f1a33; --sub: #4a5d80; --card: #fff; --line: rgba(15,40,90,.12);
   --accent: #1e6bff; --accent2: #00b4d8;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; color: var(--fg);
-  background: linear-gradient(180deg, #a9c9f3 0, var(--bg) 22rem, #cfe2fb 100%) fixed;
+  background: linear-gradient(180deg, #d2e4fb 0, var(--bg) 22rem, #eef5fe 100%) fixed;
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
   line-height: 1.7; -webkit-font-smoothing: antialiased;
 }
