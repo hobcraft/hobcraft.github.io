@@ -96,7 +96,7 @@ h1 .title-icon { width: 64px !important; height: 64px; flex: none; margin: 0; bo
 .hc-logo { font-weight: 800; font-size: clamp(2.4rem, 8vw, 3.6rem); letter-spacing: -.03em; line-height: 1.1; text-decoration: none !important;
   background: linear-gradient(90deg, #fff, #7fd6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hc-sub { margin: .6rem 0 0; font-weight: 700; font-size: 1.15rem; color: #fff; }
-.hc-bar nav { position: absolute; top: 1rem; right: 1.25rem; display: flex; gap: .5rem; }
+.hc-bar nav { position: absolute; z-index: 3; top: 1rem; right: 1.25rem; display: flex; gap: .5rem; }
 .hc-bar nav a { font-size: .85rem; padding: .3rem .8rem; border-radius: 99px; color: #fff; text-decoration: none;
   background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); }
 .hc-bar nav a:hover { background: rgba(255,255,255,.22); }
