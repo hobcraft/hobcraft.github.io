@@ -6,6 +6,11 @@
   var css = document.createElement("link");
   css.rel = "stylesheet"; css.href = "https://hobcraft.github.io/pages.css";
   document.head.appendChild(css);
+  if (!document.querySelector("link[rel~=icon]")) {
+    var fav = document.createElement("link");
+    fav.rel = "icon"; fav.type = "image/svg+xml"; fav.href = "https://hobcraft.github.io/favicon.svg";
+    document.head.appendChild(fav);
+  }
 
   var box = document.getElementById("other-apps");
   if (!box || !window.HOBCRAFT_APPS) return;
