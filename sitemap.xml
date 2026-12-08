@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- アプリを足したら、紹介ページの URL もここに足す（apps.js と同じタイミングで） -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://hobcraft.github.io/</loc></url>
+  <url><loc>https://hobcraft.github.io/en/</loc></url>
+  <url><loc>https://hobcraft.github.io/komapick/</loc></url>
+  <url><loc>https://hobcraft.github.io/komapick/en/</loc></url>
+  <url><loc>https://hobcraft.github.io/tegakeshi/</loc></url>
+  <url><loc>https://hobcraft.github.io/tokikasane/</loc></url>
+  <url><loc>https://hobcraft.github.io/tokikasane/en/</loc></url>
+  <url><loc>https://hobcraft.github.io/nurialarm/</loc></url>
+  <url><loc>https://hobcraft.github.io/machiscore/</loc></url>
+  <url><loc>https://hobcraft.github.io/kotohako/</loc></url>
+  <url><loc>https://hobcraft.github.io/kotohako/en/</loc></url>
+  <url><loc>https://hobcraft.github.io/seiribox/</loc></url>
+  <url><loc>https://hobcraft.github.io/seiribox/en/</loc></url>
+  <url><loc>https://hobcraft.github.io/utsushipdf/</loc></url>
+  <url><loc>https://hobcraft.github.io/utsushipdf/en/</loc></url>
+</urlset>
