@@ -88,15 +88,16 @@ h1 .title-icon { width: 64px !important; height: 64px; flex: none; margin: 0; bo
 
 /* 共通の上のバー・アプリのタブ・下の帯（_layouts/default.html。正本は release-kit/site/app-layout.html） */
 .hc-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: .8rem 1.25rem; color: #fff;
-  background: radial-gradient(50% 160% at 15% 0, rgba(63,130,255,.55), transparent 70%), radial-gradient(45% 160% at 90% 0, rgba(0,180,216,.35), transparent 70%), #18306b;
+  position: relative; box-sizing: border-box; height: 15rem; padding: 2.5rem 1.5rem; /* トップ・About と同じ高さ */
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff;
+  background: radial-gradient(50% 90% at 20% 0, rgba(63,130,255,.55), transparent 70%), radial-gradient(45% 80% at 85% 20%, rgba(0,180,216,.35), transparent 70%), #18306b;
   border-bottom: 3px solid; border-image: linear-gradient(90deg, var(--hc-blue), var(--hc-cyan)) 1;
 }
-.hc-logo { font-weight: 800; font-size: 1.3rem; letter-spacing: -.02em; text-decoration: none;
+.hc-logo { font-weight: 800; font-size: clamp(2.4rem, 8vw, 3.6rem); letter-spacing: -.03em; line-height: 1.1; text-decoration: none !important;
   background: linear-gradient(90deg, #fff, #7fd6ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hc-bar nav { display: flex; gap: .45rem; flex-wrap: wrap; justify-content: flex-end; }
-.hc-bar nav a { font-size: .82rem; padding: .28rem .8rem; border-radius: 99px; color: #fff; text-decoration: none;
+.hc-sub { margin: .6rem 0 0; font-weight: 700; font-size: 1.15rem; color: #fff; }
+.hc-bar nav { position: absolute; top: 1rem; right: 1.25rem; display: flex; gap: .5rem; }
+.hc-bar nav a { font-size: .85rem; padding: .3rem .8rem; border-radius: 99px; color: #fff; text-decoration: none;
   background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); }
 .hc-bar nav a:hover { background: rgba(255,255,255,.22); }
 .hc-tabs { max-width: 44rem; margin: 1.4rem auto 0; padding: 0 16px; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
