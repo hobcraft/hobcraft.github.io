@@ -1,12 +1,12 @@
 /* 各アプリの紹介ページ共通の装飾（others.js が読み込む）。青を主体にする。
    ページ側は何も書かなくてよい。見た目を変えるときはここだけ直す。 */
 :root {
-  --hc-blue: #1e6bff; --hc-cyan: #00b4d8; --hc-bg: #dceafc; --hc-card: #fff;
+  --hc-blue: #1e6bff; --hc-cyan: #00b4d8; --hc-bg: #e8f1fd; --hc-card: #fff;
   --hc-fg: #0f1a33; --hc-sub: #4a5d80; --hc-line: rgba(15, 40, 90, .12);
 }
 body {
   margin: 0; color: var(--hc-fg);
-  background: linear-gradient(180deg, #d2e4fb 0, var(--hc-bg) 22rem, #eef5fe 100%) fixed !important;
+  background: linear-gradient(180deg, #e0ecfc 0, var(--hc-bg) 22rem, #f4f8fe 100%) fixed !important;
   font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
 }
 .container-lg, .markdown-body, .wrapper, main {
