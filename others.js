@@ -20,7 +20,7 @@
   var me = null;
   window.HOBCRAFT_APPS.forEach(function (app) {
     var d = app[lang];
-    if (d && d.page.split("/")[3] === here) me = { d: d, icon: app.icon };
+    if (d && d.page.split("/")[3] === here) me = { d: d, icon: app.icon, mac: app.platform === "Mac" };
   });
   if (me) {
     var label = lang === "en" ? "Download on the App Store" : "App Store でダウンロード";
@@ -42,7 +42,31 @@
       hi.className = "title-icon"; hi.src = me.icon; hi.alt = ""; hi.width = 64; hi.height = 64;
       h1.insertBefore(hi, h1.firstChild);
       var p = h1.nextElementSibling;
-      (p && p.tagName === "P" ? p : h1).insertAdjacentElement("afterend", mk(false));
+      var top = mk(false);
+      (p && p.tagName === "P" ? p : h1).insertAdjacentElement("afterend", top);
+      // スクショ（site-shots.sh が作る shots/<キー>/<言語>/1.jpg〜 と shots.js）
+      var sj = document.createElement("script");
+      sj.src = "https://hobcraft.github.io/shots.js";
+      sj.onload = function () {
+        var n = ((window.HOBCRAFT_SHOTS || {})[here] || {})[lang];
+        if (!n) return;
+        var wrap = document.createElement("div");
+        wrap.className = "shots" + (me.mac ? " shots-mac" : "");
+        for (var k = 1; k <= n; k++) {
+          var im = document.createElement("img");
+          im.src = "https://hobcraft.github.io/shots/" + here + "/" + lang + "/" + k + ".jpg";
+          im.alt = ""; im.loading = "lazy";
+          wrap.appendChild(im);
+        }
+        var note = document.createElement("p");
+        note.className = "shots-note";
+        var a = document.createElement("a"); a.href = me.d.store; a.textContent = "App Store";
+        if (lang === "en") { note.append("See more screens on the ", a, "."); }
+        else { note.append("ほかの画面は ", a, " で見られます。"); }
+        top.insertAdjacentElement("afterend", note);
+        top.insertAdjacentElement("afterend", wrap);
+      };
+      document.head.appendChild(sj);
     }
     box.parentNode.insertBefore(mk(true), box);
   }
