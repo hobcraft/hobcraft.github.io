@@ -76,10 +76,15 @@
   if (!hero || !window.HOBCRAFT_APPS) return;
   var box = document.createElement("div");
   box.className = "floaters"; box.setAttribute("aria-hidden", "true");
-  window.HOBCRAFT_APPS.forEach(function (app, i) {
+  // そのページの言語で出しているアプリだけを、毎回ランダムな順で最大12個
+  var lang = document.body.dataset.lang === "en" ? "en" : "ja";
+  var list = window.HOBCRAFT_APPS.filter(function (a) { return a[lang]; });
+  list.sort(function () { return Math.random() - .5; });
+  list = list.slice(0, 12);
+  var n = list.length;
+  list.forEach(function (app, i) {
     var img = document.createElement("img");
     img.src = app.icon; img.alt = "";
-    var n = window.HOBCRAFT_APPS.length;
     img.style.left = (6 + (i * 88 / n) + (i % 2 ? 4 : 0)) + "%";
     img.style.animationDuration = (16 + (i * 7) % 9) + "s";
     img.style.animationDelay = (-(i * 2.3) % 16) + "s";
