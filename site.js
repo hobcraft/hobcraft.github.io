@@ -2,8 +2,8 @@
 (function () {
   var lang = document.body.dataset.lang === "en" ? "en" : "ja";
   var T = {
-    ja: { page: "くわしく", store: "App Store で見る", all: "すべて" },
-    en: { page: "Learn more", store: "View on the App Store", all: "All" }
+    ja: { page: "くわしく", store: "App Store で見る", all: "すべて", support: "サポート", privacy: "プライバシーポリシー" },
+    en: { page: "Learn more", store: "View on the App Store", all: "All", support: "Support", privacy: "Privacy Policy" }
   }[lang];
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -36,10 +36,17 @@
     var p = el("a", "btn", T.page + " →"); p.href = d.page;
     links.appendChild(s); links.appendChild(p);
 
+    // サポート・プライバシーポリシー（紹介ページの下にある）
+    var sub = el("div", "sublinks");
+    [[d.page + "support/", T.support], [d.page + "privacy/", T.privacy]].forEach(function (l) {
+      var a = el("a", null, l[1]); a.href = l[0]; sub.appendChild(a);
+    });
+
     li.appendChild(head);
     li.appendChild(el("p", "desc", d.desc));
     li.appendChild(ul);
     li.appendChild(links);
+    li.appendChild(sub);
     list.appendChild(li);
   });
 
