@@ -1,0 +1,70 @@
+/* 各アプリの紹介ページ共通の装飾（others.js が読み込む）。青を主体にする。
+   ページ側は何も書かなくてよい。見た目を変えるときはここだけ直す。 */
+:root {
+  --hc-blue: #1e6bff; --hc-cyan: #00b4d8; --hc-bg: #f3f6fc; --hc-card: #fff;
+  --hc-fg: #0f1a33; --hc-sub: #5d6b86; --hc-line: rgba(15, 26, 51, .1);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --hc-blue: #4d8dff; --hc-cyan: #2fd0ef; --hc-bg: #0a0f1c; --hc-card: #131a2b;
+          --hc-fg: #eef3ff; --hc-sub: #93a0bb; --hc-line: rgba(255, 255, 255, .1); }
+}
+body {
+  background: var(--hc-bg) !important; color: var(--hc-fg);
+  background-image: radial-gradient(60% 280px at 50% 0, color-mix(in srgb, var(--hc-blue) 22%, transparent), transparent) !important;
+  background-repeat: no-repeat !important;
+}
+.container-lg, .markdown-body, .wrapper, main {
+  max-width: 44rem; margin-left: auto; margin-right: auto;
+}
+.markdown-body {
+  color: var(--hc-fg); background: transparent !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  line-height: 1.85;
+}
+.markdown-body a { color: var(--hc-blue); text-decoration: none; }
+.markdown-body a:hover { text-decoration: underline; }
+
+/* 見出し */
+.markdown-body h1 {
+  border: 0; padding-bottom: 0; margin: .4em 0 .5em; font-size: 2.4rem; font-weight: 800; letter-spacing: -.02em;
+  background: linear-gradient(90deg, var(--hc-blue), var(--hc-cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.markdown-body h2 {
+  border: 0; margin-top: 2.2rem; padding-left: .8rem; font-size: 1.25rem;
+  border-left: 5px solid var(--hc-blue) !important; border-image: linear-gradient(var(--hc-blue), var(--hc-cyan)) 1 !important;
+}
+.markdown-body h3 { color: var(--hc-blue); margin-top: 1.6rem; }
+
+/* リード文（見出し直後の段落）を少し大きく */
+.markdown-body h1 + p, .markdown-body h1 + p + p { font-size: 1.05rem; }
+.markdown-body strong { color: var(--hc-fg); background: linear-gradient(transparent 62%, color-mix(in srgb, var(--hc-cyan) 30%, transparent) 0); }
+
+/* 箇条書きをチェック付きのカード風に */
+.markdown-body ul { list-style: none; padding: 1rem 1.2rem; margin: 1rem 0;
+  background: var(--hc-card); border: 1px solid var(--hc-line); border-radius: 16px; }
+.markdown-body ul li { position: relative; padding-left: 1.5rem; margin: .35rem 0; }
+.markdown-body ul li::before { content: "✓"; position: absolute; left: 0; color: var(--hc-blue); font-weight: 700; }
+.markdown-body ul ul { box-shadow: none; border: 0; padding: 0 0 0 .3rem; background: transparent; }
+
+/* 画像（スクショ） */
+.markdown-body img { border-radius: 18px; box-shadow: 0 8px 28px rgba(15, 26, 51, .18); max-width: 100%; }
+.markdown-body .shots img { box-shadow: 0 6px 20px rgba(15, 26, 51, .2); }
+
+/* 「ほかのアプリ」（others.js） */
+.other-apps {
+  margin: 1.2rem 0 1.6rem; padding: .9rem 1.1rem; background: var(--hc-card);
+  border: 1px solid var(--hc-line); border-radius: 16px;
+}
+.other-apps .oa-title { font-size: .75rem; letter-spacing: .06em; color: var(--hc-sub); margin-bottom: .55rem; }
+.other-apps .oa-row { display: flex; flex-wrap: wrap; gap: .5rem .5rem; align-items: center; }
+.other-apps a.oa-app {
+  display: flex; align-items: center; gap: .4rem; padding: .25rem .7rem .25rem .3rem; border-radius: 99px;
+  border: 1px solid var(--hc-line); font-size: .82rem; color: var(--hc-fg) !important; text-decoration: none !important;
+}
+.other-apps a.oa-app:hover { border-color: var(--hc-blue); background: color-mix(in srgb, var(--hc-blue) 8%, transparent); }
+.other-apps img { width: 26px; height: 26px; border-radius: 7px; margin: 0; box-shadow: none; }
+.other-apps a.oa-all { margin-left: auto; font-size: .82rem; font-weight: 600; }
+
+/* 戻るリンク */
+.markdown-body > p:first-child a { font-size: .85rem; color: var(--hc-sub); }

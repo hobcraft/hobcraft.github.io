@@ -3,20 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hobcraft</title>
-<style>
-  :root { color-scheme: light dark; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-    max-width: 34rem; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.8;
-  }
-  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
-  .lead { color: #666; margin-top: 0; }
-  @media (prefers-color-scheme: dark) { .lead { color: #999; } }
-</style>
+<title>hobcraft — アプリ一覧</title>
+<meta name="description" content="hobcraft が作っている iPhone・Mac アプリの一覧です。">
+<link rel="alternate" hreflang="en" href="https://hobcraft.github.io/en/">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <h1>hobcraft</h1>
-  <p class="lead">個人で iOS アプリを作っています。</p>
+<body data-lang="ja">
+  <header class="hero">
+    <a class="lang" href="en/">English</a>
+    <h1>hobcraft</h1>
+    <p class="lead"><strong>毎日の「めんどう」を、ひとつずつ小さなアプリで。</strong><br>iPhone と Mac のアプリを作っています。</p>
+  </header>
+  <main>
+    <nav id="filter" aria-label="絞り込み"></nav>
+    <ul id="apps"></ul>
+    <noscript><p>アプリ一覧の表示には JavaScript が必要です。</p></noscript>
+  </main>
+  <footer>© hobcraft</footer>
+  <script src="apps.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

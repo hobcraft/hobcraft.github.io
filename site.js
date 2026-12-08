@@ -1,0 +1,61 @@
+// apps.js のデータからカードを描く。<body data-lang="ja|en"> を見て言語を決める。
+(function () {
+  var lang = document.body.dataset.lang === "en" ? "en" : "ja";
+  var T = {
+    ja: { page: "くわしく", store: "App Store で見る", all: "すべて" },
+    en: { page: "Learn more", store: "View on the App Store", all: "All" }
+  }[lang];
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  var apps = window.HOBCRAFT_APPS.filter(function (a) { return a[lang]; });
+  var list = document.getElementById("apps");
+
+  apps.forEach(function (app, i) {
+    var d = app[lang];
+    var li = el("li", "card");
+    li.dataset.platform = app.platform;
+    li.style.animationDelay = (i * 60) + "ms";
+
+    var head = el("div", "card-head");
+    var img = el("img", "icon");
+    img.src = app.icon; img.alt = ""; img.width = 72; img.height = 72; img.loading = "lazy";
+    var title = el("div");
+    title.appendChild(el("span", "tag tag-" + app.platform.toLowerCase(), app.platform));
+    title.appendChild(el("h2", null, d.name));
+    head.appendChild(img); head.appendChild(title);
+
+    var ul = el("ul", "points");
+    (d.points || []).forEach(function (p) { ul.appendChild(el("li", null, p)); });
+
+    var links = el("div", "links");
+    var s = el("a", "btn btn-primary", T.store); s.href = d.store;
+    var p = el("a", "btn", T.page + " →"); p.href = d.page;
+    links.appendChild(s); links.appendChild(p);
+
+    li.appendChild(head);
+    li.appendChild(el("p", "desc", d.desc));
+    li.appendChild(ul);
+    li.appendChild(links);
+    list.appendChild(li);
+  });
+
+  // iPhone / Mac の絞り込み
+  var bar = document.getElementById("filter");
+  [T.all, "iPhone", "Mac"].forEach(function (name, i) {
+    var count = i === 0 ? apps.length : apps.filter(function (a) { return a.platform === name; }).length;
+    var b = el("button", i === 0 ? "on" : null, name + " " + count);
+    b.type = "button";
+    b.onclick = function () {
+      [].forEach.call(bar.children, function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      [].forEach.call(list.children, function (c) {
+        c.hidden = i !== 0 && c.dataset.platform !== name;
+      });
+    };
+    bar.appendChild(b);
+  });
+})();
