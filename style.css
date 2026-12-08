@@ -131,6 +131,9 @@ footer { text-align: center; color: var(--sub); font-size: .8rem; padding: 0 1re
 .about .eq { text-align: center; font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 800; color: #18306b; margin: .5rem 0 1.5rem; }
 .about .eq span { color: var(--accent); }
 .about .box { padding: 0; }
+.about { word-break: auto-phrase; } /* 日本語を文節で折り返す */
+.about br.sp { display: none; }
+@media (max-width: 560px) { .about br.sp { display: inline; } .about .eq { font-size: 1.3rem; } }
 .about .aside { color: var(--sub); font-size: .9rem; }
 .about a { color: var(--accent); }
 .hero.small { padding: 3.5rem 1.5rem 3rem; }
