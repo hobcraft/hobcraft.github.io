@@ -100,3 +100,26 @@ main { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
 footer { text-align: center; color: var(--sub); font-size: .8rem; padding: 0 1rem 3rem; }
 
 @media (prefers-reduced-motion: reduce) { .card { animation: none; transition: none; } }
+
+/* ヘッダーの背景アニメーション（光がゆっくり動き、アプリのアイコンが浮かんで流れる） */
+.hero::before {
+  content: ""; position: absolute; inset: -30%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(30% 40% at 30% 40%, rgba(63, 130, 255, .45), transparent 70%),
+    radial-gradient(25% 35% at 70% 60%, rgba(0, 180, 216, .35), transparent 70%);
+  animation: glow 18s ease-in-out infinite alternate;
+}
+@keyframes glow { from { transform: translate(-6%, -4%) rotate(0deg); } to { transform: translate(6%, 5%) rotate(25deg); } }
+.hero > * { position: relative; z-index: 1; }
+.hero > .lang { position: absolute; }
+.hero .floaters { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.floaters img {
+  position: absolute; bottom: -80px; width: 44px; height: 44px; border-radius: 11px; opacity: 0;
+  animation: floatup linear infinite;
+}
+@keyframes floatup {
+  0% { transform: translateY(0) rotate(-8deg); opacity: 0; }
+  15% { opacity: .35; } 85% { opacity: .35; }
+  100% { transform: translateY(-520px) rotate(8deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before, .floaters img { animation: none; } .floaters { display: none; } }

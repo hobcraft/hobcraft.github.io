@@ -69,3 +69,22 @@
     bar.appendChild(b);
   });
 })();
+
+// ヘッダーの背景に、アプリのアイコンをふわっと流す（装飾。読み上げ対象外）
+(function () {
+  var hero = document.querySelector(".hero");
+  if (!hero || !window.HOBCRAFT_APPS) return;
+  var box = document.createElement("div");
+  box.className = "floaters"; box.setAttribute("aria-hidden", "true");
+  window.HOBCRAFT_APPS.forEach(function (app, i) {
+    var img = document.createElement("img");
+    img.src = app.icon; img.alt = "";
+    var n = window.HOBCRAFT_APPS.length;
+    img.style.left = (6 + (i * 88 / n) + (i % 2 ? 4 : 0)) + "%";
+    img.style.animationDuration = (16 + (i * 7) % 9) + "s";
+    img.style.animationDelay = (-(i * 2.3) % 16) + "s";
+    var s = 36 + (i * 13) % 20; img.style.width = img.style.height = s + "px";
+    box.appendChild(img);
+  });
+  hero.insertBefore(box, hero.firstChild);
+})();
