@@ -1,10 +1,7 @@
 :root {
-  color-scheme: light dark;
-  --bg: #f3f6fc; --fg: #0f1a33; --sub: #5d6b86; --card: #fff; --line: rgba(0,0,0,.07);
+  color-scheme: light; /* 背景はライトブルーで統一（ダークモード対応はしない） */
+  --bg: #d6e9ff; --fg: #0f1a33; --sub: #4a5d80; --card: #fff; --line: rgba(15,40,90,.12);
   --accent: #1e6bff; --accent2: #00b4d8;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #1b2a47; --fg: #f1f5ff; --sub: #a9b8d6; --card: #243556; --accent: #5b9bff; --accent2: #3fd8f2; --line: rgba(255,255,255,.14); }
 }
 * { box-sizing: border-box; }
 body {

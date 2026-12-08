@@ -1,12 +1,8 @@
 /* 各アプリの紹介ページ共通の装飾（others.js が読み込む）。青を主体にする。
    ページ側は何も書かなくてよい。見た目を変えるときはここだけ直す。 */
 :root {
-  --hc-blue: #1e6bff; --hc-cyan: #00b4d8; --hc-bg: #f3f6fc; --hc-card: #fff;
-  --hc-fg: #0f1a33; --hc-sub: #5d6b86; --hc-line: rgba(15, 26, 51, .1);
-}
-@media (prefers-color-scheme: dark) {
-  :root { --hc-blue: #5b9bff; --hc-cyan: #3fd8f2; --hc-bg: #1b2a47; --hc-card: #243556;
-          --hc-fg: #f1f5ff; --hc-sub: #a9b8d6; --hc-line: rgba(255, 255, 255, .14); }
+  --hc-blue: #1e6bff; --hc-cyan: #00b4d8; --hc-bg: #d6e9ff; --hc-card: #fff;
+  --hc-fg: #0f1a33; --hc-sub: #4a5d80; --hc-line: rgba(15, 40, 90, .12);
 }
 body {
   background: var(--hc-bg) !important; color: var(--hc-fg);
