@@ -114,3 +114,10 @@ h1 .title-icon { width: 64px !important; height: 64px; flex: none; margin: 0; bo
 .markdown-body table { display: table; width: 100%; background: var(--hc-card); border-radius: 12px; overflow: hidden; }
 .markdown-body table th { background: color-mix(in srgb, var(--hc-blue) 10%, #fff); }
 @media (max-width: 600px) { .hc-tablinks { margin-left: 0; } }
+
+/* スマホ：右上のボタンとタイトルが重ならないように */
+@media (max-width: 600px) {
+  .hc-bar { height: auto; min-height: 15rem; padding: 4.2rem 1.25rem 2.2rem; }
+  .hc-bar nav { top: .75rem; right: .75rem; }
+  .hc-bar nav a { font-size: .78rem; padding: .25rem .7rem; }
+}
