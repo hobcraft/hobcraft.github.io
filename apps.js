@@ -21,7 +21,7 @@ window.HOBCRAFT_APPS = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/58/66/8d/58668dc7-ede4-6a23-86f2-017dd63fdc7b/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.png",
     ja: { name: "テガケシ", desc: "SNS に載せる前に、写真を点検。\n身バレの手がかりを、ぼかす。",
           points: ["住所・名札・ナンバー・顔を検出", "候補を1つずつ確かめて選べる", "保存時に位置情報を付けない"],
-          page: "https://hobcraft.github.io/tegakeshi/", store: "https://apps.apple.com/jp/app/id6839975214" }
+          page: "https://hobcraft.github.io/tegakeshi/", store: "https://apps.apple.com/jp/app/id6839975214", video: "Z68DhOzhbn8" }
   },
   {
     platform: "iPhone",
