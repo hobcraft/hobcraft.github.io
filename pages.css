@@ -135,7 +135,7 @@ button.app-video:focus-visible { outline: 3px solid var(--hc-blue); outline-offs
 /* スマホは1枚ずつ（タップで次へ。others.js）。幅 720px 以上は上の「3枚並び」のまま */
 .shots-count { display: none; }
 @media (max-width: 719px) {
-  .shots { display: block !important; overflow: visible; text-align: center; cursor: pointer; padding: 8px 0 4px; -webkit-tap-highlight-color: transparent; }
+  .shots { display: block !important; overflow: visible; text-align: center; position: relative; padding: 8px 0 4px; -webkit-tap-highlight-color: transparent; }
   .shots img { display: none; margin: 0 auto; width: min(82vw, 340px) !important; max-width: 100% !important; }
   .shots img.cur { display: block; }
   .shots-mac img { width: 100% !important; }

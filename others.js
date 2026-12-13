@@ -57,7 +57,7 @@
         if (!n) return;
         // 古い pages.css がスマホに残っていても1枚ずつになるよう、スマホ用の規則はここからも入れる（pages.css と同じ内容）
         var st = document.createElement("style");
-        st.textContent = ".shots-count{display:none}@media (max-width:719px){.shots{display:block!important;overflow:visible!important;text-align:center;cursor:pointer;padding:8px 0 4px;-webkit-tap-highlight-color:transparent}.shots img{display:none!important;margin:0 auto;width:min(82vw,340px)!important;max-width:100%!important}.shots img.cur{display:block!important}.shots-mac img{width:100%!important}.shots-count{display:block;text-align:center;font-size:.85rem;color:#5b6784;margin:.2rem 0 .4rem}}";
+        st.textContent = ".shots-count,.shots-nav{display:none}@media (max-width:719px){.shots{display:block!important;overflow:visible!important;text-align:center;position:relative;padding:8px 0 4px;-webkit-tap-highlight-color:transparent}.shots-nav{display:flex;position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;padding:0;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:#0f1a33;box-shadow:0 2px 10px rgba(15,26,51,.3);cursor:pointer;z-index:2}.shots-nav svg{width:20px;height:20px}.shots-nav.prev{left:2px}.shots-nav.next{right:2px}.shots img{display:none!important;margin:0 auto;width:min(82vw,340px)!important;max-width:100%!important}.shots img.cur{display:block!important}.shots-mac img{width:100%!important}.shots-count{display:block;text-align:center;font-size:.85rem;color:#5b6784;margin:.2rem 0 .4rem}}";
         document.head.appendChild(st);
         var wrap = document.createElement("div");
         wrap.className = "shots" + (me.mac ? " shots-mac" : "");
@@ -67,21 +67,28 @@
           im.alt = ""; if (k === 1) im.className = "cur";
           wrap.appendChild(im);
         }
-        // スマホ（幅 719px 以下）は1枚ずつ表示。タップ（Enter・スペースも）で次の画像、最後は最初に戻る。広い画面は全部並ぶので何も変わらない
+        // スマホ（幅 719px 以下）は1枚ずつ表示。左右の矢印（キーボードの左右キーも）で前後へ、端はぐるっと回る。広い画面は全部並ぶので何も変わらない
         var cnt = document.createElement("p");
-        cnt.className = "shots-count"; cnt.setAttribute("aria-hidden", "true");
+        cnt.className = "shots-count"; cnt.setAttribute("aria-live", "polite");
         var cur = 0;
         function show(i) {
           var ims = wrap.querySelectorAll("img");
           cur = (i + ims.length) % ims.length;
           for (var j = 0; j < ims.length; j++) ims[j].className = j === cur ? "cur" : "";
-          cnt.textContent = (cur + 1) + " / " + ims.length + (lang === "en" ? "  ・ tap for next" : "  ・ タップで次へ");
+          cnt.textContent = (cur + 1) + " / " + ims.length;
         }
+        function nav(cls, label, path, d) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "shots-nav " + cls; b.setAttribute("aria-label", label);
+          b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>';
+          b.addEventListener("click", function () { show(cur + d); });
+          wrap.appendChild(b);
+        }
+        nav("prev", lang === "en" ? "Previous screenshot" : "前のスクリーンショット", "M15 5l-7 7 7 7", -1);
+        nav("next", lang === "en" ? "Next screenshot" : "次のスクリーンショット", "M9 5l7 7-7 7", 1);
         show(0);
-        wrap.tabIndex = 0; wrap.setAttribute("role", "button");
-        wrap.setAttribute("aria-label", lang === "en" ? "Next screenshot" : "次のスクリーンショット");
-        wrap.addEventListener("click", function () { show(cur + 1); });
-        wrap.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(cur + 1); } });
+        wrap.tabIndex = 0;
+        wrap.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); } });
         var note = document.createElement("p");
         note.className = "shots-note";
         var a = document.createElement("a"); a.href = me.d.store; a.textContent = "App Store";
