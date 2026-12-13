@@ -70,7 +70,7 @@ window.HOBCRAFT_APPS = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/82/a2/af/82a2af42-dc02-c505-a110-be5b334e2a9b/AppIcon-0-0-85-220-0-5-0-2x.png/256x256bb.png",
     ja: { name: "Utsushi PDF", desc: "Office も iWork も、\nドラッグするだけで一括 PDF に。",
           points: ["1ファイル＝1PDF。結合しない", "同名は上書きせず番号を付ける", "変換は Mac の中で完結"],
-          page: "https://hobcraft.github.io/utsushipdf/", store: "https://apps.apple.com/jp/app/id6814013888" },
+          page: "https://hobcraft.github.io/utsushipdf/", store: "https://apps.apple.com/jp/app/id6814013888", video: "_Y_Iy-1rN_g" },
     // 米国の App Store 上の名前は現状 Batchpress（2026-12-08 確認）。1.1 で名前が変わったら直す。
     en: { name: "Batchpress", desc: "Drag and drop Word, Excel, PowerPoint, Pages, Keynote and Numbers files into individual PDFs.",
           points: ["One file in, one PDF out — never merged", "Never overwrites a file with the same name", "Converted entirely on your Mac"],
