@@ -60,15 +60,31 @@
         for (var k = 1; k <= n; k++) {
           var im = document.createElement("img");
           im.src = "https://hobcraft.github.io/shots/" + here + "/" + lang + "/" + k + ".jpg";
-          im.alt = ""; im.loading = "lazy";
+          im.alt = ""; if (k === 1) im.className = "cur";
           wrap.appendChild(im);
         }
+        // スマホ（幅 719px 以下）は1枚ずつ表示。タップ（Enter・スペースも）で次の画像、最後は最初に戻る。広い画面は全部並ぶので何も変わらない
+        var cnt = document.createElement("p");
+        cnt.className = "shots-count"; cnt.setAttribute("aria-hidden", "true");
+        var cur = 0;
+        function show(i) {
+          var ims = wrap.querySelectorAll("img");
+          cur = (i + ims.length) % ims.length;
+          for (var j = 0; j < ims.length; j++) ims[j].className = j === cur ? "cur" : "";
+          cnt.textContent = (cur + 1) + " / " + ims.length + (lang === "en" ? "  ・ tap for next" : "  ・ タップで次へ");
+        }
+        show(0);
+        wrap.tabIndex = 0; wrap.setAttribute("role", "button");
+        wrap.setAttribute("aria-label", lang === "en" ? "Next screenshot" : "次のスクリーンショット");
+        wrap.addEventListener("click", function () { show(cur + 1); });
+        wrap.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(cur + 1); } });
         var note = document.createElement("p");
         note.className = "shots-note";
         var a = document.createElement("a"); a.href = me.d.store; a.textContent = "App Store";
         if (lang === "en") { note.append("See more screens on the ", a, "."); }
         else { note.append("ほかの画面は ", a, " で見られます。"); }
         top.insertAdjacentElement("afterend", note);
+        top.insertAdjacentElement("afterend", cnt);
         top.insertAdjacentElement("afterend", wrap);
       };
       document.head.appendChild(sj);
