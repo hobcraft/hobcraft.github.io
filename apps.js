@@ -60,7 +60,7 @@ window.HOBCRAFT_APPS = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/42/d5/ba/42d5ba17-bee1-688a-20d8-4953987acce5/AppIcon-0-0-85-220-0-5-0-2x.png/256x256bb.png",
     ja: { name: "SeiriBox", desc: "デスクトップとダウンロードを、\nオンにするだけで自動で片づけ。",
           points: ["ファイルは消さず、ゴミ箱へ", "動かす前に一覧で確認できる", "履歴からいつでも元に戻せる"],
-          page: "https://hobcraft.github.io/seiribox/", store: "https://apps.apple.com/jp/app/id6812119609" },
+          page: "https://hobcraft.github.io/seiribox/", store: "https://apps.apple.com/jp/app/id6812119609", video: "tR-d9A-QWio" },
     en: { name: "Tidyswitch", desc: "Tidies your Desktop and Downloads folder automatically. Just switch it on.",
           points: ["Never deletes — removed files go to the Trash", "Shows exactly what will move before it runs", "Every action can be undone"],
           page: "https://hobcraft.github.io/seiribox/en/", store: "https://apps.apple.com/us/app/id6812119609" }
