@@ -55,6 +55,10 @@
       sj.onload = function () {
         var n = ((window.HOBCRAFT_SHOTS || {})[here] || {})[lang];
         if (!n) return;
+        // 古い pages.css がスマホに残っていても1枚ずつになるよう、スマホ用の規則はここからも入れる（pages.css と同じ内容）
+        var st = document.createElement("style");
+        st.textContent = ".shots-count{display:none}@media (max-width:719px){.shots{display:block!important;overflow:visible!important;text-align:center;cursor:pointer;padding:8px 0 4px;-webkit-tap-highlight-color:transparent}.shots img{display:none!important;margin:0 auto;width:min(82vw,340px)!important;max-width:100%!important}.shots img.cur{display:block!important}.shots-mac img{width:100%!important}.shots-count{display:block;text-align:center;font-size:.85rem;color:#5b6784;margin:.2rem 0 .4rem}}";
+        document.head.appendChild(st);
         var wrap = document.createElement("div");
         wrap.className = "shots" + (me.mac ? " shots-mac" : "");
         for (var k = 1; k <= n; k++) {
