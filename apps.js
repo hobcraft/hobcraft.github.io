@@ -2,6 +2,7 @@
 // アプリを足すときは、配列に1件足す。
 //   en を書かないアプリは英語ページに出ない（UI が日本語のみ／海外で未配信のもの）。
 //   ja / en それぞれ name・desc（一言）・points（一覧のカード用。3個）・page（紹介ページ）・store（App Store）。
+//   video（省ける）は YouTube ショートの番号。紹介ページに出る。表紙の画像を videos/<番号>.jpg（縦 540×960）に置く。
 //   詳しい「できること」（5個ほど）は、各アプリの紹介ページ側に書く。
 //   icon は App Store の画像（…/256x256bb.png）。
 window.HOBCRAFT_APPS = [
@@ -27,7 +28,7 @@ window.HOBCRAFT_APPS = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f2/ce/8b/f2ce8b13-3721-77f4-6105-43195169d5b6/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.png",
     ja: { name: "ときかさね", desc: "同じ場所の「あの頃」と「今」。\nぴったり重ねて見比べる。",
           points: ["建物の角や窓で、自動で重ねる", "1年以上あいた組を写真から探す", "境目が動く約5秒の動画に書き出し"],
-          page: "https://hobcraft.github.io/tokikasane/", store: "https://apps.apple.com/jp/app/id6840516904" }
+          page: "https://hobcraft.github.io/tokikasane/", store: "https://apps.apple.com/jp/app/id6840516904", video: "GfrL_5YLOwk" }
     // 英語版 Yearlap は、日本以外の App Store でまだ開けない（2026-12-08 確認）。配信されたら en を足す。
   },
   {

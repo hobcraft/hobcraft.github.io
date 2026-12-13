@@ -73,6 +73,29 @@
       };
       document.head.appendChild(sj);
     }
+    // 紹介動画（apps.js の video）。押すまで YouTube とは通信しない（表紙はこのサイトの画像）
+    var h2 = document.querySelector(".markdown-body h2, h2");
+    if (me.d.video && h2) {
+      var vt = document.createElement("h2");
+      vt.textContent = lang === "en" ? "Video" : "動画で見る";
+      var vb = document.createElement("button");
+      vb.type = "button"; vb.className = "app-video";
+      vb.setAttribute("aria-label", lang === "en" ? "Play the video (YouTube)" : "動画を再生（YouTube）");
+      var vi = document.createElement("img");
+      vi.src = "https://hobcraft.github.io/videos/" + me.d.video + ".jpg"; vi.alt = ""; vi.loading = "lazy";
+      vb.appendChild(vi);
+      vb.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.className = "app-video"; f.title = me.d.name; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.referrerPolicy = "strict-origin-when-cross-origin"; f.allowFullscreen = true;
+        f.src = "https://www.youtube-nocookie.com/embed/" + me.d.video + "?autoplay=1&playsinline=1&rel=0";
+        vb.replaceWith(f); f.focus();
+      });
+      var vn = document.createElement("p");
+      vn.className = "shots-note app-video-note";
+      vn.textContent = lang === "en" ? "Plays from YouTube when you press it." : "押すと YouTube の動画を再生します（音が出ます）。";
+      h2.before(vt, vb, vn);
+    }
     box.parentNode.insertBefore(mk(true), box);
   }
 

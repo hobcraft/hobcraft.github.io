@@ -121,3 +121,13 @@ h1 .title-icon { width: 64px !important; height: 64px; flex: none; margin: 0; bo
   .hc-bar nav { top: .75rem; right: .75rem; }
   .hc-bar nav a { font-size: .78rem; padding: .25rem .7rem; }
 }
+
+/* 紹介動画（others.js）。押すと YouTube の埋め込みに替わる */
+.app-video { display: block; position: relative; box-sizing: border-box; width: min(270px, 80vw); aspect-ratio: 9 / 16; margin: 1rem auto .6rem;
+  padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #0f1b33; box-shadow: 0 8px 28px rgba(15, 26, 51, .18); }
+button.app-video { cursor: pointer; }
+button.app-video img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+button.app-video::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; box-sizing: border-box; padding-left: 5px;
+  border-radius: 50%; background: rgba(30, 107, 255, .92); color: #fff; font-size: 26px; line-height: 64px; text-align: center; }
+button.app-video:focus-visible { outline: 3px solid var(--hc-blue); outline-offset: 3px; }
+.app-video-note { text-align: center; margin-top: 0; }
