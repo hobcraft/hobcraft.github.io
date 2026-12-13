@@ -50,7 +50,7 @@ window.HOBCRAFT_APPS = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5d/aa/5e/5daa5e7b-6c17-ce80-4f7e-2f896d499f46/AppIcon-0-0-85-220-0-5-0-2x.png/256x256bb.png",
     ja: { name: "Kotohako", desc: "会議・講義・ボイスメモを、\nMac の中だけで文字起こし。",
           points: ["音声はインターネットに出ない", "30分の動画がおよそ12秒", "AI に渡す指示文を37種類同梱"],
-          page: "https://hobcraft.github.io/kotohako/", store: "https://apps.apple.com/jp/app/id6808834566" },
+          page: "https://hobcraft.github.io/kotohako/", store: "https://apps.apple.com/jp/app/id6808834566", video: "etGOWgRmSWc" },
     en: { name: "Kotohako Video Transcription", desc: "Meetings, lectures, voice memos. Transcribes video and audio entirely on your Mac.",
           points: ["The audio never leaves your Mac", "A 30-minute video in about 12 seconds", "37 ready-made AI instructions included"],
           page: "https://hobcraft.github.io/kotohako/en/", store: "https://apps.apple.com/us/app/id6808834566" }
