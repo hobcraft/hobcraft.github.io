@@ -75,7 +75,7 @@
     }
     // 紹介動画（apps.js の video）。押すまで YouTube とは通信しない（表紙はこのサイトの画像）
     var h2 = document.querySelector(".markdown-body h2, h2");
-    if (me.d.video && h2) {
+    if (me.d.video && /^[\w-]{11}$/.test(me.d.video) && h2) {
       var vt = document.createElement("h2");
       vt.textContent = lang === "en" ? "Video" : "動画で見る";
       var vb = document.createElement("button");
@@ -86,7 +86,7 @@
       vb.appendChild(vi);
       vb.addEventListener("click", function () {
         var f = document.createElement("iframe");
-        f.className = "app-video"; f.title = me.d.name; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.className = "app-video"; f.tabIndex = 0; f.title = me.d.name; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
         f.referrerPolicy = "strict-origin-when-cross-origin"; f.allowFullscreen = true;
         f.src = "https://www.youtube-nocookie.com/embed/" + me.d.video + "?autoplay=1&playsinline=1&rel=0";
         vb.replaceWith(f); f.focus();
