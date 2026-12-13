@@ -11,7 +11,7 @@ window.HOBCRAFT_APPS = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ba/10/c1/ba10c1cb-96fa-8e4a-6c84-7d9497a1297c/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.png",
     ja: { name: "KomaPick", desc: "写真のつもりが、動画だった。\nその動画から、ベストな1枚を。",
           points: ["処理はすべて iPhone の中", "写真アプリの共有からも使える", "前後1秒をコマ送りで選び直せる"],
-          page: "https://hobcraft.github.io/komapick/", store: "https://apps.apple.com/jp/app/id6838744439", video: "nz7jRqXzAUQ" },
+          page: "https://hobcraft.github.io/komapick/", store: "https://apps.apple.com/jp/app/id6838744439", video: "gr4baKjvUvk" },
     en: { name: "Stillbird", desc: "Meant to take a photo, ended up with a video? Stillbird lines up suggested stills so you can save the ones you like.",
           points: ["Everything runs on your iPhone — videos never leave it", "Works from the Share button in Photos", "Step one second back or forward to fine-tune"],
           page: "https://hobcraft.github.io/komapick/en/", store: "https://apps.apple.com/us/app/id6838744439" }
@@ -28,7 +28,7 @@ window.HOBCRAFT_APPS = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f2/ce/8b/f2ce8b13-3721-77f4-6105-43195169d5b6/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.png",
     ja: { name: "ときかさね", desc: "同じ場所の「あの頃」と「今」。\nぴったり重ねて見比べる。",
           points: ["建物の角や窓で、自動で重ねる", "1年以上あいた組を写真から探す", "境目が動く約5秒の動画に書き出し"],
-          page: "https://hobcraft.github.io/tokikasane/", store: "https://apps.apple.com/jp/app/id6840516904", video: "wvkJOTXk-zs" }
+          page: "https://hobcraft.github.io/tokikasane/", store: "https://apps.apple.com/jp/app/id6840516904", video: "z9DPUL0_SkE" }
     // 英語版 Yearlap は、日本以外の App Store でまだ開けない（2026-12-08 確認）。配信されたら en を足す。
   },
   {
