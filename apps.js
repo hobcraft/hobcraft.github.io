@@ -43,7 +43,7 @@ window.HOBCRAFT_APPS = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7a/c3/6a/7ac36a14-c90c-59b3-5436-60c8f3dcfaf4/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/256x256bb.png",
     ja: { name: "マチスコア", desc: "自分の町は、全国で何位？\nお店の多さを公的統計で採点。",
           points: ["1,896市区町村の順位がわかる", "料理・喫茶・スーパーなど5分野", "100点満点。出典は e-Stat"],
-          page: "https://hobcraft.github.io/machiscore/", store: "https://apps.apple.com/jp/app/id6801521730" }
+          page: "https://hobcraft.github.io/machiscore/", store: "https://apps.apple.com/jp/app/id6801521730", video: "weemI2PFSPI" }
   },
   {
     platform: "Mac",
