@@ -14,7 +14,7 @@ window.HOBCRAFT_APPS = [
           page: "https://hobcraft.github.io/komapick/", store: "https://apps.apple.com/jp/app/id6838744439", video: "gr4baKjvUvk" },
     en: { name: "Stillbird", desc: "Meant to take a photo, ended up with a video? Stillbird lines up suggested stills so you can save the ones you like.",
           points: ["Everything runs on your iPhone — videos never leave it", "Works from the Share button in Photos", "Step one second back or forward to fine-tune"],
-          page: "https://hobcraft.github.io/komapick/en/", store: "https://apps.apple.com/us/app/id6838744439" }
+          page: "https://hobcraft.github.io/komapick/en/", store: "https://apps.apple.com/us/app/id6838744439", video: "uHsVwLusIxY" }
   },
   {
     platform: "iPhone",
