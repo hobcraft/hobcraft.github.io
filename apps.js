@@ -54,9 +54,9 @@ window.HOBCRAFT_APPS = [
     ja: { name: "Kotohako", desc: "会議・講義・ボイスメモを、\nMac の中だけで文字起こし。",
           points: ["音声はインターネットに出ない", "30分の動画がおよそ12秒", "AI に渡す指示文を37種類同梱"],
           page: "https://hobcraft.github.io/kotohako/", store: "https://apps.apple.com/jp/app/id6808834566", video: "pxbGbs6t1e8" },
-    en: { name: "Kotohako Video Transcription", desc: "Meetings, lectures, voice memos. Transcribes video and audio entirely on your Mac.",
+    en: { name: "Clipscript", desc: "Meetings, lectures, voice memos. Transcribes video and audio entirely on your Mac.",
           points: ["The audio never leaves your Mac", "A 30-minute video in about 12 seconds", "37 ready-made AI instructions included"],
-          page: "https://hobcraft.github.io/kotohako/en/", store: "https://apps.apple.com/us/app/id6808834566" }
+          page: "https://hobcraft.github.io/kotohako/en/", store: "https://apps.apple.com/us/app/id6808834566", video: "0juFf5wruDk" }
   },
   {
     platform: "Mac",
@@ -66,7 +66,7 @@ window.HOBCRAFT_APPS = [
           page: "https://hobcraft.github.io/seiribox/", store: "https://apps.apple.com/jp/app/id6812119609", video: "tR-d9A-QWio" },
     en: { name: "Tidyswitch", desc: "Tidies your Desktop and Downloads folder automatically. Just switch it on.",
           points: ["Never deletes — removed files go to the Trash", "Shows exactly what will move before it runs", "Every action can be undone"],
-          page: "https://hobcraft.github.io/seiribox/en/", store: "https://apps.apple.com/us/app/id6812119609" }
+          page: "https://hobcraft.github.io/seiribox/en/", store: "https://apps.apple.com/us/app/id6812119609", video: "a_2bg9be-eQ" }
   },
   {
     platform: "Mac",
@@ -77,6 +77,6 @@ window.HOBCRAFT_APPS = [
     // 米国の App Store 上の名前は現状 Batchpress（2026-12-08 確認）。1.1 で名前が変わったら直す。
     en: { name: "Batchpress", desc: "Drag and drop Word, Excel, PowerPoint, Pages, Keynote and Numbers files into individual PDFs.",
           points: ["One file in, one PDF out — never merged", "Never overwrites a file with the same name", "Converted entirely on your Mac"],
-          page: "https://hobcraft.github.io/utsushipdf/en/", store: "https://apps.apple.com/us/app/id6814013888" }
+          page: "https://hobcraft.github.io/utsushipdf/en/", store: "https://apps.apple.com/us/app/id6814013888", video: "ao7juhtwXmQ" }
   }
 ];
