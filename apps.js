@@ -36,7 +36,10 @@ window.HOBCRAFT_APPS = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/fe/21/27fe21da-914c-dd44-1059-c7f3d2268631/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.png",
     ja: { name: "ぬりアラーム", desc: "シフトをカレンダーに塗るだけ。\n起きる時刻が、毎日決まる。",
           points: ["祝日・振替休日は鳴らさない", "早番・遅番・夜勤を塗るだけ", "1日だけ止める・時刻を変える"],
-          page: "https://hobcraft.github.io/nurialarm/", store: "https://apps.apple.com/jp/app/id6843836682", video: "H3Yjrs0wPdg" }
+          page: "https://hobcraft.github.io/nurialarm/", store: "https://apps.apple.com/jp/app/id6843836682", video: "H3Yjrs0wPdg" },
+    en: { name: "Paint Alarm", desc: "Paint your shifts onto the calendar, and each day's wake-up time is set. Public holidays are skipped automatically.",
+          points: ["Paint early, late and night shifts onto the calendar", "Public holidays are skipped automatically", "Skip one day, or change just that day's time"],
+          page: "https://hobcraft.github.io/nurialarm/en/", store: "https://apps.apple.com/us/app/id6843836682", video: "HTc-aWiiCTI" }
   },
   {
     platform: "iPhone",
