@@ -28,8 +28,10 @@ window.HOBCRAFT_APPS = [
     icon: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f2/ce/8b/f2ce8b13-3721-77f4-6105-43195169d5b6/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/256x256bb.png",
     ja: { name: "ときかさね", desc: "同じ場所の「あの頃」と「今」。\nぴったり重ねて見比べる。",
           points: ["建物の角や窓で、自動で重ねる", "1年以上あいた組を写真から探す", "境目が動く約5秒の動画に書き出し"],
-          page: "https://hobcraft.github.io/tokikasane/", store: "https://apps.apple.com/jp/app/id6840516904", video: "z9DPUL0_SkE" }
-    // 英語版 Yearlap は、日本以外の App Store でまだ開けない（2026-12-08 確認）。配信されたら en を足す。
+          page: "https://hobcraft.github.io/tokikasane/", store: "https://apps.apple.com/jp/app/id6840516904", video: "z9DPUL0_SkE" },
+    en: { name: "Yearlap", desc: "Lines up an old photo and a new one of the same place. Drag the divider and the years slide past.",
+          points: ["Lines them up on its own, using corners and windows", "Finds photo pairs a year or more apart in your library", "Save a still, or a short video of the divider sweeping across"],
+          page: "https://hobcraft.github.io/tokikasane/en/", store: "https://apps.apple.com/us/app/id6840516904", video: "Me3b4bSUqcg" }
   },
   {
     platform: "iPhone",
